@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>InstaClone K3 — Social Media PBO</title>
+    <title>Beragam K3 — Social Media PBO</title>
     <style>
         :root {
             --bg: #0f172a;
@@ -56,7 +56,7 @@
 </head>
 <body>
     <header>
-        <div class="brand">InstaClone K3 — PBO Laravel 13</div>
+        <div class="brand">Beragam K3 — PBO Laravel 13</div>
         <div id="navUser" class="hidden" style="display:flex; gap:10px; align-items:center;">
             <span id="currentUserLabel" style="font-size:0.9rem; color:var(--muted);"></span>
             <button class="secondary" onclick="loadAll()">Refresh</button>

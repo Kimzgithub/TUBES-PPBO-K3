@@ -1,4 +1,4 @@
-# Social Media Backend & Web UI — Instagram/Threads Clone (Kelompok 3)
+# Social Media Backend & Web UI — Beragam (Kelompok 3)
 
 Proyek Tugas Besar **Pemrograman Berorientasi Objek (PBO) & Praktikum** — Program Studi S1 Sistem Informasi.
 
@@ -23,7 +23,7 @@ php artisan storage:link
 php artisan migrate:fresh --seed
 php artisan serve
 ```
-Buka **`http://127.0.0.1:8000`** di browser untuk mencoba langsung antarmuka Web Instagram Clone yang terhubung ke database MySQL.
+Buka **`http://127.0.0.1:8000`** di browser untuk mencoba langsung antarmuka Web Beragam yang terhubung ke database MySQL.
 
 ## 4. Konfigurasi Produksi Aman (Ketentuan Poin 3.6)
 Pada server produksi, pastikan variabel berikut di `.env`:

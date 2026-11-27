@@ -16,7 +16,7 @@ class UserSeeder extends Seeder
                 'name' => 'Mahasiswa Demo K3',
                 'username' => 'mahasiswak3',
                 'password' => Hash::make('password123'),
-                'bio' => 'Akun uji coba Instagram Clone Kelompok 3.',
+                'bio' => 'Akun uji coba Beragam Kelompok 3.',
                 'notify_via_email' => true,
             ]
         );
