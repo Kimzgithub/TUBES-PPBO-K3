@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Beragam K3 — Social Media PBO</title>
+    <title>Beragam — Social Media PBO</title>
     <style>
         :root {
             --bg: #0f172a;
@@ -408,11 +408,21 @@
                     box.innerHTML = 'Belum ada notifikasi.';
                     return;
                 }
-                box.innerHTML = items.map(n => `
+               const typeLabels = {
+                    follow: 'Pengikut Baru',
+                    reaction: 'Like / Reaksi',
+                    comment: 'Komentar Baru',
+                    poll_vote: 'Vote Polling',
+                };
+                box.innerHTML = items.map(n => {
+                    const title = n.title || typeLabels[n.type] || (n.type ? n.type.toUpperCase() : 'Notifikasi');
+                    const body = n.body || n.message || '';
+                    return `
                     <div style="padding:7px 0; border-bottom:1px solid var(--border); color:${n.read_at ? 'var(--muted)' : 'var(--text)'};">
-                        <strong>${n.title}</strong><br>${n.body}
+                        <strong>${title}</strong><br>${body}
                     </div>
-                `).join('');
+                `;
+                }).join('');
             } catch (e) {
                 box.innerHTML = 'Modul notifikasi belum aktif.';
             }
