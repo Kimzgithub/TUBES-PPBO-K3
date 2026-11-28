@@ -33,10 +33,11 @@ class RepositoryServiceProvider extends ServiceProvider
             $this->app->tag($channels, 'notification.channels');
         }
 
-        if (class_exists($service)) {
-            $this->app->bind($service, function (Application $app) use ($service) {
+        if (class_exists($service) && interface_exists($notifRepo)) {
+            $this->app->bind($service, function (Application $app) use ($service, $notifRepo) {
                 return new $service(
-                    $app->tagged('notification.channels')
+                    $app->tagged('notification.channels'),
+                    $app->make($notifRepo)
                 );
             });
         }
