@@ -15,7 +15,7 @@ class PostSeeder extends Seeder {
         Post::create([
             'user_id' => $user->id,
             'type' => PostType::Text,
-            'caption' => 'Selamat datang di Instagram Clone Kelompok 3!',
+            'caption' => 'Selamat datang di Beragam Kelompok 3!',
         ]);
 
         $poll = Post::create([

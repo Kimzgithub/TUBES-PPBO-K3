@@ -1,6 +1,7 @@
 <?php
 
 namespace App\Models;
+
 use App\Enums\ReactionType;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -15,7 +16,7 @@ class Reaction extends Model
         'reactable_type',
         'reactable_id',
         'type',
-        'create_at',
+        'created_at',
     ];
 
     protected function casts(): array
@@ -27,7 +28,7 @@ class Reaction extends Model
 
     public function reactable(): MorphTo
     {
-        return $this->morpTo();
+        return $this->morphTo();
     }
 
     public function user(): BelongsTo

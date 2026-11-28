@@ -11,7 +11,7 @@ class AppServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        //
+        // Binding repository & notification channels ditangani di RepositoryServiceProvider
     }
 
     public function boot(): void
