@@ -10,15 +10,17 @@ return new class extends Migration
     {
         Schema::create('notifications', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('recipient_id')->constrained('users')->cascadeOnDelete();
+            $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
             $table->foreignId('actor_id')->constrained('users')->cascadeOnDelete();
-            $table->string('type', 50);
-            $table->nullableMorphs('subject');
-            $table->text('message');
+            $table->enum('type', ['follow', 'comment', 'reaction', 'poll_vote']);
+            $table->enum('channel', ['in_app', 'email'])->default('in_app');
+            $table->string('title');
+            $table->text('body');
+            $table->json('data')->nullable();
             $table->timestamp('read_at')->nullable();
-            $table->timestamps();
+            $table->timestamp('created_at')->useCurrent();
 
-            $table->index(['recipient_id', 'read_at', 'created_at']);
+            $table->index(['user_id', 'read_at', 'created_at']);
         });
     }
 
