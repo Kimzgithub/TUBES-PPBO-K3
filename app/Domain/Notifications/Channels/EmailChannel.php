@@ -6,21 +6,22 @@ use App\Contracts\Notifications\NotificationChannelInterface;
 use App\Domain\Notifications\NotificationMessage;
 use App\Mail\NotificationMail;
 use App\Models\User;
-use Illuminate\Contracts\Mail\Mailer;
+use Illuminate\Support\Facades\Mail;
 
-final class EmailChannel implements NotificationChannelInterface
+class EmailChannel implements NotificationChannelInterface
 {
-    public function __construct(
-        private readonly Mailer $mailer,
-    ) {}
+    public function channelName(): string
+    {
+        return 'email';
+    }
 
     public function supports(User $recipient): bool
     {
         return (bool) $recipient->notify_via_email;
     }
 
-    public function send(User $recipient, NotificationMessage $message): void
+    public function send(User $recipient, NotificationMessage $msg): void
     {
-        $this->mailer->to($recipient->email)->send(new NotificationMail($recipient, $message));
+        Mail::to($recipient->email)->send(new NotificationMail($recipient, $msg));
     }
 }

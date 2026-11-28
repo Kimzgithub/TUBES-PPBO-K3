@@ -2,73 +2,51 @@
 
 namespace App\Http\Controllers\Api\V1\Notification;
 
-use App\Contracts\Repositories\NotificationRepositoryInterface;
 use App\Http\Controllers\Controller;
-use App\Http\Resources\Api\V1\Notification\NotificationResource;
+use App\Http\Resources\Notification\NotificationResource;
 use App\Models\Notification;
+use App\Services\Notification\NotificationService;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
 class NotificationController extends Controller
 {
     public function __construct(
-        private readonly NotificationRepositoryInterface $notifications
+        private readonly NotificationService $notificationService,
     ) {}
 
-    public function index(Request $request)
+    public function index(Request $request): JsonResponse
     {
-        $notifications = $this->notifications->forRecipient(
+        $items = $this->notificationService->listForUser(
             $request->user(),
-            $request->boolean('unread'),
             $request->integer('per_page', 15)
         );
 
-        return NotificationResource::collection($notifications);
-    }
-
-    public function unreadCount(Request $request)
-    {
-        return response()->json([
-            'unread_count' => $this->notifications->unreadCount(
-                $request->user()
-            ),
-        ]);
-    }
-
-    public function markAsRead(Request $request, Notification $notification)
-    {
-        abort_unless(
-            $notification->recipient_id === $request->user()->id,
-            404
-        );
-
-        return new NotificationResource(
-            $this->notifications->markAsRead($notification)
+        return $this->success(
+            NotificationResource::collection($items)->response()->getData(true),
+            'Daftar notifikasi berhasil diambil.'
         );
     }
 
-    public function markAllAsRead(Request $request)
+    public function markAsRead(Request $request, Notification $notification): JsonResponse
     {
-        $count = $this->notifications->markAllAsRead(
-            $request->user()
-        );
+        abort_unless($notification->user_id === $request->user()->id, 404);
 
-        return response()->json([
-            'message' => 'Semua notifikasi berhasil dibaca.',
-            'updated_count' => $count,
-        ]);
+        $updated = $this->notificationService->markAsRead($notification);
+
+        return $this->success(
+            new NotificationResource($updated),
+            'Notifikasi berhasil ditandai sebagai dibaca.'
+        );
     }
 
-    public function destroy(Request $request, Notification $notification)
+    public function markAllAsRead(Request $request): JsonResponse
     {
-        abort_unless(
-            $notification->recipient_id === $request->user()->id,
-            404
+        $count = $this->notificationService->markAllAsRead($request->user());
+
+        return $this->success(
+            ['updated_count' => $count],
+            'Semua notifikasi berhasil ditandai sebagai dibaca.'
         );
-
-        $this->notifications->delete($notification);
-
-        return response()->json([
-            'message' => 'Notifikasi berhasil dihapus.',
-        ]);
     }
 }
