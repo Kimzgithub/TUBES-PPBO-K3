@@ -4,34 +4,45 @@ namespace App\Domain\Notifications;
 
 use App\Enums\NotificationType;
 use App\Models\User;
-use Illuminate\Database\Eloquent\Model;
 
-final class NotificationMessage
+class NotificationMessage
 {
+    /**
+     * @param  array<string, mixed>  $data
+     */
     public function __construct(
-        private readonly NotificationType $type,
         private readonly User $actor,
+        private readonly NotificationType $type,
+        private readonly string $title,
         private readonly string $body,
-        private readonly ?Model $subject = null,
+        private readonly array $data = [],
     ) {}
 
-    public function type(): NotificationType
-    {
-        return $this->type;
-    }
-
-    public function actor(): User
+    public function getActor(): User
     {
         return $this->actor;
     }
 
-    public function body(): string
+    public function getType(): NotificationType
+    {
+        return $this->type;
+    }
+
+    public function getTitle(): string
+    {
+        return $this->title;
+    }
+
+    public function getBody(): string
     {
         return $this->body;
     }
 
-    public function subject(): ?Model
+    /**
+     * @return array<string, mixed>
+     */
+    public function getData(): array
     {
-        return $this->subject;
+        return $this->data;
     }
 }
