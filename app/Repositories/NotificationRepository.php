@@ -10,40 +10,24 @@ use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 
 class NotificationRepository implements NotificationRepositoryInterface
 {
-    public function create(User $recipient, NotificationMessage $message): Notification
+    public function create(User $recipient, NotificationMessage $msg, string $channel = 'in_app'): Notification
     {
-        $subject = $message->subject();
-
         return Notification::create([
-            'recipient_id' => $recipient->id,
-            'actor_id' => $message->actor()->id,
-            'type' => $message->type()->value,
-            'subject_type' => $subject?->getMorphClass(),
-            'subject_id' => $subject?->getKey(),
-            'message' => $message->body(),
+            'user_id'  => $recipient->id,
+            'actor_id' => $msg->getActor()->id,
+            'type'     => $msg->getType()->value,
+            'channel'  => $channel,
+            'title'    => $msg->getTitle(),
+            'body'     => $msg->getBody(),
+            'data'     => $msg->getData(),
         ]);
     }
 
-    public function forRecipient(
-        User $recipient,
-        bool $unreadOnly = false,
-        int $perPage = 15
-    ): LengthAwarePaginator {
-        $query = Notification::where('recipient_id', $recipient->id)
-            ->latest();
-
-        if ($unreadOnly) {
-            $query->whereNull('read_at');
-        }
-
-        return $query->paginate($perPage);
-    }
-
-    public function unreadCount(User $recipient): int
+    public function forRecipient(User $recipient, int $perPage = 15): LengthAwarePaginator
     {
-        return Notification::where('recipient_id', $recipient->id)
-            ->whereNull('read_at')
-            ->count();
+        return Notification::where('user_id', $recipient->id)
+            ->latest('created_at')
+            ->paginate($perPage);
     }
 
     public function markAsRead(Notification $notification): Notification
@@ -55,13 +39,8 @@ class NotificationRepository implements NotificationRepositoryInterface
 
     public function markAllAsRead(User $recipient): int
     {
-        return Notification::where('recipient_id', $recipient->id)
+        return Notification::where('user_id', $recipient->id)
             ->whereNull('read_at')
             ->update(['read_at' => now()]);
-    }
-
-    public function delete(Notification $notification): void
-    {
-        $notification->delete();
     }
 }
