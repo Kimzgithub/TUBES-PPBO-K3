@@ -7,19 +7,24 @@ use App\Contracts\Repositories\NotificationRepositoryInterface;
 use App\Domain\Notifications\NotificationMessage;
 use App\Models\User;
 
-final class InAppChannel implements NotificationChannelInterface
+class InAppChannel implements NotificationChannelInterface
 {
     public function __construct(
-        private readonly NotificationRepositoryInterface $notifications,
+        private readonly NotificationRepositoryInterface $repository,
     ) {}
+
+    public function channelName(): string
+    {
+        return 'in_app';
+    }
 
     public function supports(User $recipient): bool
     {
         return true;
     }
 
-    public function send(User $recipient, NotificationMessage $message): void
+    public function send(User $recipient, NotificationMessage $msg): void
     {
-        $this->notifications->create($recipient, $message);
+        $this->repository->create($recipient, $msg, $this->channelName());
     }
 }
